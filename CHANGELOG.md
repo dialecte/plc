@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-01
+
+### Changed
+
+- **Breaking: requires `@dialecte/core` 0.18.0** (pinned exactly, was 0.17.1). A document's progress carries `fraction`, the share of the whole work done (0 to 1): code comparing a whole progress value with `toEqual` needs it. An app moves its other dialecte packages to core 0.18.0 with this one, keeping one `@dialecte/core` in its lockfile: a copy of the library at another version no longer shares its storage kinds. Stored data is unchanged.
+
 ## [0.7.1] - 2026-11-27
 
 ### Changed
