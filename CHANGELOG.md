@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-04
+
+### Changed
+
+- **Breaking: requires `@dialecte/core` 0.19.0** (pinned exactly, was 0.18.0). A parent with a wildcard now admits a child it does not declare only in a namespace its wildcard admits. In the tc6-v201 definition, `IL`, `ST`, `alternativeText`, `content`, `description`, `documentation` and `wstring` admit only XHTML through their wildcard: a move or value check that puts a plc element directly under one of them is now refused with `INVALID_PARENT_CHILD`, where it used to pass. Every other wildcard parent admits any namespace and behaves as before. An app moves its other dialecte packages to core 0.19.0 with this one, keeping one `@dialecte/core` in its lockfile.
+
 ## [0.7.2] - 2026-12-01
 
 ### Changed

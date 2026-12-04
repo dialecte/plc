@@ -1,6 +1,6 @@
 {
 	"name": "@dialecte/plc",
-	"version": "0.7.2",
+	"version": "0.7.3",
 	"description": "Dialecte - PLC (Programmable Logic Controller) sdk",
 	"license": "MIT",
 	"repository": {
