@@ -55,7 +55,7 @@
 		"prepare": "husky"
 	},
 	"dependencies": {
-		"@dialecte/core": "0.19.0"
+		"@dialecte/core": "0.21.1"
 	},
 	"devDependencies": {
 		"@dialecte/cli": "0.13.0",
