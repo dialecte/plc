@@ -7,12 +7,20 @@ type PlcExtensions = Core.MergedExtensions<typeof PLC_EXTENSION_MODULES>
 
 export namespace Plc {
 	export type Project<GenericCustomModules extends Core.ExtensionModules = Record<never, never>> =
-		Core.Project<Config, PlcExtensions & GenericCustomModules>
+		Core.Project<Config, PlcModules & GenericCustomModules>
 	export type Document = Core.Document<Config, PlcExtensions>
 
 	export type ExtendedDocument<
 		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
 	> = Core.ExtendedDocument<Config, PlcModules & GenericCustomModules>
+
+	export type ExtendedQuery<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedQuery<Config, PlcModules & GenericCustomModules>
+
+	export type ExtendedTransaction<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedTransaction<Config, PlcModules & GenericCustomModules>
 
 	export type Context = Core.Context<Config>
 
