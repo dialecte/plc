@@ -5,11 +5,11 @@
 ::: code-group
 
 ```sh [npm]
-$ npm i @dialecte/plc
+$ npm i @dialecte/plc @dialecte/core
 ```
 
 ```sh [pnpm]
-$ pnpm add @dialecte/plc
+$ pnpm add @dialecte/plc @dialecte/core
 ```
 
 :::

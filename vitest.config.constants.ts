@@ -20,7 +20,11 @@ export const BROWSER_ONLY_TEST_FILES: readonly DeclaredTestFile[] = [
 ]
 
 /**
- * The test files that read the package from disk or start node: the `browser-all` project leaves them out. Empty: no
- * test of this package needs node.
+ * The test files that read the package from disk or start node: the `browser-all` project leaves them out.
  */
-export const NODE_ONLY_TEST_FILES: readonly DeclaredTestFile[] = []
+export const NODE_ONLY_TEST_FILES: readonly DeclaredTestFile[] = [
+	{
+		path: 'src/v1/config/hydrated.types.test.ts',
+		why: 'compiles case sources with the TypeScript compiler API, which reads the package from disk',
+	},
+]

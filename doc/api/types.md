@@ -14,11 +14,15 @@ function processProgram(record: Plc.TrackedRecord<'Program'>) { ... }
 
 ## Type table
 
+In the table below, `Modules` is the package's extension modules and `Extensions` is the same modules merged into one registry.
+
 | Type                                     | Core equivalent                                             | Description                                                                                                                                                |
 | ---------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Plc.Project<Custom>`                    | `Core.Project<Config, Extensions & Custom>`                 | Project instance returned by `createPlcProject().open()`. `Custom` is the extension modules passed to `createPlcProject`.                                  |
+| `Plc.Project<Custom>`                    | `Core.Project<Config, Modules & Custom>`                    | Project instance returned by `createPlcProject().open()`. `Custom` is the extension modules passed to `createPlcProject`.                                  |
 | `Plc.Document`                           | `Core.Document<Config, Extensions>`                         | Per-file accessor returned by `project.openDocument()`.                                                                                                    |
 | `Plc.ExtendedDocument<Custom>`           | `Core.ExtendedDocument<Config, Modules & Custom>`           | Document carrying the custom extension modules.                                                                                                            |
+| `Plc.ExtendedQuery<Custom>`              | `Core.ExtendedQuery<Config, Modules & Custom>`              | First parameter of a local read verb: core's verbs, the package's groups and every module of `Custom`, all typed.                                          |
+| `Plc.ExtendedTransaction<Custom>`        | `Core.ExtendedTransaction<Config, Modules & Custom>`        | First parameter of a local write verb: the query and transaction groups of every module, all typed.                                                        |
 | `Plc.Query`                              | `Core.Query<Config> & Core.QueryExtensions<Extensions>`     | Read-only accessor. Passed as first arg to query extensions.                                                                                               |
 | `Plc.Transaction`                        | `Core.Transaction<Config> & Core.AllExtensions<Extensions>` | Staged mutation accessor. Also extends `Query` - all read methods are available.                                                                           |
 | `Plc.TransactionHooks`                   | `Core.TransactionHooks<Config>`                             | Hook definitions for before/after transaction lifecycle events.                                                                                            |
