@@ -15,14 +15,14 @@ describe('the package manifest', () => {
 
 	type TestCase = { read: () => unknown; expected: unknown }
 	const testCases: Record<string, TestCase> = {
-		'package.json -> core is a peer dependency at ^0.23.0 and a dev dependency at 0.23.0, not a plain dependency':
+		'package.json -> core is a peer dependency at ^0.24.0 and a dev dependency at 0.24.0, not a plain dependency':
 			{
 				read: () => ({
 					peer: coreRangeIn({ group: 'peerDependencies' }),
 					dev: coreRangeIn({ group: 'devDependencies' }),
 					plain: coreRangeIn({ group: 'dependencies' }),
 				}),
-				expected: { peer: '^0.23.0', dev: '0.23.0', plain: undefined },
+				expected: { peer: '^0.24.0', dev: '0.24.0', plain: undefined },
 			},
 	}
 

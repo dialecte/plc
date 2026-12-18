@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-18
+
+### Changed
+
+- **Breaking**: `@dialecte/core` is a peer dependency at `^0.24.0` (it was `^0.23.0`). Migration: install `@dialecte/core` 0.24.x next to @dialecte/plc; core 0.24.0 changes the storage registry and the SQLite engine and hub protocols, so every package and worker of an app must run the same core version. @dialecte/plc is built and tested on core 0.24.0.
+
 ## [0.9.0] - 2026-12-15
 
 ### Added
